@@ -81,9 +81,6 @@ INSERT INTO Tarif (libelle, prixUnitaire) VALUES
                                               ('Étudiant',                  7.50),
                                               ('Enfant (moins de 12 ans)',  6.00),
                                               ('Senior (65+)',              8.00),
-                                              ('Carte abonné',              6.50),
-                                              ('Tarif groupe (10+)',        8.50);
-
 -- ----------------------------------------------------------------
 -- 6. Clients
 -- ----------------------------------------------------------------
