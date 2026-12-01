@@ -1,37 +1,26 @@
 package cinetrack.controller;
 
-import cinetrack.model.Reservation;
-import cinetrack.service.ReservationService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import java.sql.SQLException;
 
-import java.util.List;
-
-@RestController
-@RequestMapping("/api/reservations")
 public class ReservationController {
 
-    @Autowired
-    private ReservationService reservationService;
+    private final ReservationService reservationService;
 
-    @Autowired
-    private ReservationDAO reservationDAO;
-
-    // Route pour créer une réservation
-    @PostMapping
-    public ResponseEntity<?> creer(@RequestBody Reservation reservation) {
-        try {
-            Reservation nouvelleResa = reservationService.creerReservation(reservation);
-            return ResponseEntity.ok(nouvelleResa);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ReservationController(ReservationService reservationService) {
+        this.reservationService = reservationService;
     }
 
-    // Route pour voir l'historique d'un client
-    @GetMapping("/client/{idClient}")
-    public List<Reservation> getParClient(@PathVariable Integer idClient) {
-        return reservationDAO.findByClientIdClient(idClient);
+    public ReservationDAO.CreationReservationResult creerReservation(
+            int idSeance,
+            int idClient,
+            int idTarif,
+            int idPlace,
+            int nombrePlaces
+    ) throws SQLException {
+        return reservationService.reserver(idSeance, idClient, idTarif, idPlace, nombrePlaces);
+    }
+
+    public boolean annulerReservation(int idReservation) throws SQLException {
+        return reservationService.annuler(idReservation);
     }
 }

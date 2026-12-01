@@ -1,41 +1,35 @@
-package cinetrack.service;
+import java.sql.SQLException;
 
-import cinetrack.dao.ReservationDAO;
-import cinetrack.model.Reservation;
-import cinetrack.model.Seance;
-import cinetrack.dao.SeanceDAO; // À créer si ce n'est pas fait
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import java.math.BigDecimal;
-
-@Service
 public class ReservationService {
 
-    @Autowired
-    private ReservationDAO reservationDAO;
+    private final ReservationDAO reservationDAO;
 
-    @Autowired
-    private SeanceDAO seanceDAO;
+    public ReservationService(ReservationDAO reservationDAO) {
+        this.reservationDAO = reservationDAO;
+    }
 
-    @Transactional // Très important : si une erreur arrive, tout est annulé
-    public Reservation creerReservation(Reservation res) {
-        // 1. Vérifier les places disponibles
-        Seance seance = res.getSeance();
-        if (seance.getPlacesRestantes() < res.getNombrePlaces()) {
-            throw new RuntimeException("Pas assez de places disponibles !");
+    public ReservationDAO.CreationReservationResult reserver(
+            int idSeance,
+            int idClient,
+            int idTarif,
+            int idPlace,
+            int nombrePlaces
+    ) throws SQLException {
+
+        if (idSeance <= 0 || idClient <= 0 || idTarif <= 0 || idPlace <= 0) {
+            throw new IllegalArgumentException("Séance, client, tarif et place doivent être renseignés.");
+        }
+        if (nombrePlaces <= 0) {
+            throw new IllegalArgumentException("Le nombre de places doit être supérieur à 0.");
         }
 
-        // 2. Calculer le montant total
-        BigDecimal prix = res.getTarif().getPrixUnitaire();
-        BigDecimal total = prix.multiply(new BigDecimal(res.getNombrePlaces()));
-        res.setMontantTotal(total);
+        return reservationDAO.creerReservation(idSeance, idClient, idTarif, idPlace, nombrePlaces);
+    }
 
-        // 3. Mettre à jour les places de la séance
-        seance.setPlacesRestantes(seance.getPlacesRestantes() - res.getNombrePlaces());
-        seanceDAO.save(seance);
-
-        // 4. Sauvegarder la réservation
-        return reservationDAO.save(res);
+    public boolean annuler(int idReservation) throws SQLException {
+        if (idReservation <= 0) {
+            throw new IllegalArgumentException("Identifiant de réservation invalide.");
+        }
+        return reservationDAO.annulerReservation(idReservation);
     }
 }
