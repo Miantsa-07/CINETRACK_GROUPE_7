@@ -1,4 +1,4 @@
-package model;
+package cinetrack.model;
 
 public class Utilisateur {
     private int idUtilisateur;

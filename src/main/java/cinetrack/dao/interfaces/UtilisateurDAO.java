@@ -1,7 +1,7 @@
-package dao;
+package cinetrack.dao.interfaces; // Adaptez si le fichier est dans le sous-dossier interfaces
 
-import database.DatabaseConnection;
-import model.Utilisateur;
+import cinetrack.util.DatabaseConnection;
+import cinetrack.model.Utilisateur;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

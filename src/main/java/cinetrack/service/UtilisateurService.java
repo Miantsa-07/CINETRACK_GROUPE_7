@@ -1,9 +1,7 @@
 package cinetrack.service;
 
-package service;
-
-import dao.UtilisateurDAO;
-import model.Utilisateur;
+import cinetrack.dao.UtilisateurDAO; // J'ai ajouté "cinetrack."
+import cinetrack.model.Utilisateur;  // J'ai ajouté "cinetrack."
 import java.sql.SQLException;
 import java.util.List;
 

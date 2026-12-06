@@ -1,4 +1,4 @@
-package model;
+package cinetrack.model;
 
 import java.time.LocalDateTime;
 
@@ -23,14 +23,19 @@ public class LogAction {
 
     public int getIdLog() { return idLog; }
     public void setIdLog(int idLog) { this.idLog = idLog; }
+
     public String getIdentifiantUtilisateur() { return identifiantUtilisateur; }
     public void setIdentifiantUtilisateur(String identifiantUtilisateur) { this.identifiantUtilisateur = identifiantUtilisateur; }
+
     public String getAction() { return action; }
     public void setAction(String action) { this.action = action; }
+
     public LocalDateTime getDateHeure() { return dateHeure; }
     public void setDateHeure(LocalDateTime dateHeure) { this.dateHeure = dateHeure; }
+
     public String getDonneesConcernees() { return donneesConcernees; }
     public void setDonneesConcernees(String donneesConcernees) { this.donneesConcernees = donneesConcernees; }
+
     public int getIdAction() { return idAction; }
     public void setIdAction(int idAction) { this.idAction = idAction; }
 }

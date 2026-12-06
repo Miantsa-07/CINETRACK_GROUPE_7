@@ -1,7 +1,7 @@
-package dao;
+package cinetrack.dao.interfaces; // Bon package selon votre dossier
 
-import database.DatabaseConnection;
-import model.LogAction;
+import cinetrack.model.LogAction; // Bon import pour LogAction
+import cinetrack.util.DatabaseConnection; // Bon import pour DatabaseConnection
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,13 +37,16 @@ public class LogDAO {
 
     public void insert(LogAction log) throws SQLException {
         String sql = "INSERT INTO Log (identifiantUtilisateur, action, dateHeure, donneesConcernees, idAction) VALUES (?, ?, ?, ?, ?)";
+
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, log.getIdentifiantUtilisateur());
             ps.setString(2, log.getAction());
             ps.setTimestamp(3, java.sql.Timestamp.valueOf(log.getDateHeure()));
             ps.setString(4, log.getDonneesConcernees());
             ps.setInt(5, log.getIdAction());
+
             ps.executeUpdate();
         }
     }
