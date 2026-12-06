@@ -1,3 +1,8 @@
+package cinetrack.service;
+
+import cinetrack.dao.interfaces.ClientDAO;
+import cinetrack.model.Client;
+
 import java.sql.SQLException;
 import java.util.List;
 
@@ -31,7 +36,7 @@ public class ClientService {
     }
 
     public boolean modifierClient(Client client) throws SQLException {
-        if (client == null || client.getIdclient() <= 0) {
+        if (client == null || client.getIdClient() == null || client.getIdClient() <= 0) {
             throw new IllegalArgumentException("Client invalide pour modification.");
         }
         return clientDAO.modifierClient(client);
