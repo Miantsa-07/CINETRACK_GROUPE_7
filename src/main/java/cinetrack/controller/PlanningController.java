@@ -1,6 +1,6 @@
 package cinetrack.controller;
 
-import cinetrack.exception.CineTrackException;
+import cinetrack.exception  .CineTrackException;
 import cinetrack.exception.ValidationException;
 import cinetrack.model.Film;
 import cinetrack.model.Salle;

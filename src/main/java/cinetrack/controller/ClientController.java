@@ -1,5 +1,8 @@
 package cinetrack.controller;
 
+import cinetrack.model.Client;
+import cinetrack.service.ClientService;
+
 import java.sql.SQLException;
 import java.util.List;
 

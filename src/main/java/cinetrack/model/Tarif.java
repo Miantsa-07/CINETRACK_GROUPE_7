@@ -1,15 +1,9 @@
 package cinetrack.model;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 
-@Entity
-@Table(name = "tarif")
 public class Tarif {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idTarif;
-
     private String libelle;
     private BigDecimal prixUnitaire;
 

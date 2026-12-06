@@ -1,3 +1,7 @@
+package cinetrack.service;
+
+import cinetrack.dao.ReservationDAO;
+
 import java.sql.SQLException;
 
 public class ReservationService {
